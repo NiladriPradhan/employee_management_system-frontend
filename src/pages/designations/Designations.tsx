@@ -61,7 +61,7 @@ const Designations = () => {
   });
 
   const updateMutation = useMutation({
-    mutationFn: ({ id, data }: { id: number; data: Partial<FormValues> }) => designationApi.update(id, data),
+    mutationFn: ({ id, data }: { id: string | number; data: Partial<FormValues> }) => designationApi.update(id, data),
     onSuccess: () => { toast.success("Designation updated!"); qc.invalidateQueries({ queryKey: ["designations"] }); handleClose(); },
     onError: (err: any) => toast.error(err.response?.data?.message || "Failed to update"),
   });
@@ -74,7 +74,7 @@ const Designations = () => {
 
   const handleOpen = (desig?: Designation) => {
     setEditTarget(desig || null);
-    reset({ designation_name: desig?.designation_name || "", department_id: desig?.department_id || 0 });
+    reset({ designation_name: desig?.designation_name || "", department_id: desig?.department_id || "" });
     setOpen(true);
   };
   const handleClose = () => { setOpen(false); setEditTarget(null); reset(); };
@@ -219,7 +219,7 @@ const Designations = () => {
             <Controller
               name="department_id"
               control={control}
-              rules={{ required: "Department is required", validate: v => Number(v) > 0 || "Please select a department" }}
+              rules={{ required: "Department is required", validate: v => !!v || "Please select a department" }}
               render={({ field }) => (
                 <TextField {...field} select label="Department" fullWidth error={!!errors.department_id} helperText={errors.department_id?.message}>
                   {departments?.map(d => (

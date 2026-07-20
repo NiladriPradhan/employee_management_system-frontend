@@ -63,7 +63,13 @@ const Employees = () => {
     queryFn: async () => (await designationApi.getAll()).data.data,
   });
 
-  const { control, handleSubmit, reset, formState: { errors } } = useForm<FormValues>();
+  const { control, handleSubmit, reset, formState: { errors } } = useForm<FormValues>({
+    defaultValues: {
+      username: "", email: "", password: "", first_name: "", last_name: "",
+      phone: "", address: "", date_of_birth: "", hire_date: "",
+      department_id: "", designation_id: "", role_id: 3,
+    }
+  });
 
   const createMutation = useMutation({
     mutationFn: employeeApi.create,
@@ -72,7 +78,7 @@ const Employees = () => {
   });
 
   const updateMutation = useMutation({
-    mutationFn: ({ id, data }: { id: number; data: Partial<FormValues> }) => employeeApi.update(id, data),
+    mutationFn: ({ id, data }: { id: string | number; data: Partial<FormValues> }) => employeeApi.update(id, data),
     onSuccess: () => { toast.success("Employee updated!"); qc.invalidateQueries({ queryKey: ["employees"] }); handleClose(); },
     onError: (err: any) => toast.error(err.response?.data?.message || "Failed to update"),
   });
@@ -95,8 +101,8 @@ const Employees = () => {
       address: emp?.address || "",
       date_of_birth: emp?.date_of_birth || "",
       hire_date: emp?.hire_date || "",
-      department_id: emp?.department_id,
-      designation_id: emp?.designation_id,
+      department_id: emp?.department_id || "",
+      designation_id: emp?.designation_id || "",
       role_id: emp?.role_id || 3,
     });
     setOpen(true);

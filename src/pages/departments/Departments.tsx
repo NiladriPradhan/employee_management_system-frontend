@@ -70,7 +70,7 @@ const Departments = () => {
   });
 
   const updateMutation = useMutation({
-    mutationFn: ({ id, data }: { id: number; data: Partial<FormValues> }) =>
+    mutationFn: ({ id, data }: { id: string | number; data: Partial<FormValues> }) =>
       departmentApi.update(id, data),
     onSuccess: () => {
       toast.success("Department updated!");

@@ -2,7 +2,7 @@ import { axiosInstance } from "./axios";
 
 // ── Types ──────────────────────────────────────────────────────────────────
 export interface Department {
-  department_id: number;
+  department_id: string | number;
   department_name: string;
   description?: string;
   created_at?: string;
@@ -30,15 +30,15 @@ export const departmentApi = {
   getAll: () =>
     axiosInstance.get<ApiListResponse<Department>>("/departments"),
 
-  getById: (id: number) =>
+  getById: (id: string | number) =>
     axiosInstance.get<ApiItemResponse<Department>>(`/departments/${id}`),
 
   create: (data: CreateDepartmentPayload) =>
     axiosInstance.post<{ success: boolean; message: string }>("/departments", data),
 
-  update: (id: number, data: Partial<CreateDepartmentPayload>) =>
+  update: (id: string | number, data: Partial<CreateDepartmentPayload>) =>
     axiosInstance.put<{ success: boolean; message: string }>(`/departments/${id}`, data),
 
-  delete: (id: number) =>
+  delete: (id: string | number) =>
     axiosInstance.delete<{ success: boolean; message: string }>(`/departments/${id}`),
 };

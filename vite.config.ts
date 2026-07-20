@@ -9,10 +9,8 @@ export default defineConfig({
     proxy: {
       // Proxy /api/* requests to the XAMPP backend to avoid CORS issues
       "/api": {
-        target: "http://localhost",
+        target: "http://localhost:5000",
         changeOrigin: true,
-        rewrite: (path) =>
-          path.replace(/^\/api/, "/Employee-Management-System/backend/api"),
       },
     },
   },
